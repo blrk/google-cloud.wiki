@@ -29,3 +29,35 @@ resources:
       ports: [22, 80, 3389]
     - IPProtocol: ICMP
 </pre>
+
+## create VM template
+
+***
+* create a file instance-template.jinja and add the following contents 
+<pre>
+resources:
+- name: {{ env["name"] }}
+  type: compute.v1.instance
+  properties:
+    #RESOURCE properties go here
+    resources:
+    - name: {{ env["name"] }}
+    type: compute.v1.instance
+    properties:
+      machineType: zones/{{ properties["zone"] }}/machineTypes/{{ properties["machineType"] }}
+      zone: {{ properties["zone"] }}
+      networkInterfaces:
+      - network: {{ properties["network"] }}
+        subnetwork: {{ properties["subnetwork"] }}
+        accessConfigs:
+        - name: External NAT
+          type: ONE_TO_ONE_NAT
+      disks:
+      - deviceName: {{ env["name"] }}
+        type: PERSISTENT
+        boot: true
+        autoDelete: true
+        initializeParams:
+          sourceImage: https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/family/debian-9
+
+</pre>
