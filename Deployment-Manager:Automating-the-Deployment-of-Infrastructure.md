@@ -59,5 +59,10 @@ resources:
         autoDelete: true
         initializeParams:
           sourceImage: https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/family/debian-9
+</pre>
 
+* add the following to the beginning of config.yaml to refer the instance-template.jinja file
+<pre>
+imports:
+- path: instance-template.jinja
 </pre>
