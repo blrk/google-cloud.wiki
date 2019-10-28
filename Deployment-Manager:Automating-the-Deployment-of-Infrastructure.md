@@ -66,3 +66,41 @@ resources:
 imports:
 - path: instance-template.jinja
 </pre>
+
+## Configure VM instances in each network
+
+***
+* add the following code within the resources section of config.yaml file
+<pre>
+# Create the mynet-us-vm instance
+- name: mynet-us-vm
+  type: instance-template.jinja
+  properties:
+    zone: us-central1-a
+    machineType: n1-standard-1
+    network: $(ref.mynetwork.selfLink)
+    subnetwork: regions/us-central1/subnetworks/mynetwork
+</pre>
+
+<pre>
+# Create the mynet-eu-vm instance
+- name: mynet-eu-vm
+  type: instance-template.jinja
+  properties:
+    zone: europe-west1-d
+    machineType: n1-standard-1
+    network: $(ref.mynetwork.selfLink)  
+    subnetwork: regions/europe-west1/subnetworks/mynetwork
+</pre>
+
+---------------------
+Welcome to Cloud Shell! Type "help" to get started.
+To set your Cloud Platform project in this session use “gcloud config set project [PROJECT_ID]”
+student_00_a162c07aec54@cloudshell:~$ gcloud con
+config      container
+student_00_a162c07aec54@cloudshell:~$ gcloud config set project qwiklabs-gcp-00-669d777b0795
+Updated property [core/project].
+student_00_a162c07aec54@cloudshell:~ (qwiklabs-gcp-00-669d777b0795)$
+
+gcloud deployment-manager deployments create dminfra --config=config.yaml --preview
+
